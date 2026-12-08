@@ -302,10 +302,10 @@ h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1;margi
 .meter{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:center;margin-top:30px;padding:22px 26px;background:#0e0e0e}
 .pct{display:flex;align-items:flex-end;gap:4px;height:clamp(64px,8vw,96px)}
 .pct .pc{font:400 clamp(32px,4vw,48px)/1 Anton,sans-serif;color:var(--or);margin-bottom:4px}
-.track{position:relative;height:22px;background:#222;margin-top:40px;clip-path:polygon(0 10%,100% 0,100% 90%,0 100%)}
+.tw{position:relative;padding-top:80px}
+.track{position:relative;height:22px;background:#222;clip-path:polygon(0 10%,100% 0,100% 90%,0 100%)}
 .track i{position:absolute;inset:0 auto 0 0;background:repeating-linear-gradient(-45deg,var(--or) 0 14px,#ff9a33 14px 28px);transition:width .45s ease}
-.rwrap{position:relative;height:0}
-.rider{position:absolute;bottom:-4px;width:58px;height:74px;margin-left:-29px;background:url(img/p_celular.webp) center bottom/contain no-repeat;transition:left .45s ease;filter:drop-shadow(0 4px 6px rgba(0,0,0,.6))}
+.rider{position:absolute;bottom:20px;left:0;width:56px;height:76px;background:url(img/p_celular.webp) center bottom/contain no-repeat;transition:left .45s ease,transform .45s ease;filter:drop-shadow(0 4px 6px rgba(0,0,0,.6))}
 .prog{margin:12px 0 0;color:var(--mute);font:italic 700 18px 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.05em}
 .ready{display:none;margin-top:28px;position:relative;overflow:hidden;background:var(--or) var(--grain);color:#111;padding:clamp(22px,4vw,44px);grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:center;clip-path:polygon(0 2%,6% 0,20% 1.5%,40% 0,62% 2%,80% 0,100% 1.5%,99% 50%,100% 98%,80% 100%,58% 98.5%,36% 100%,16% 98%,0 100%,1% 50%)}
 .ready.show{display:grid;animation:pop .5s cubic-bezier(.3,1.5,.5,1)}
@@ -325,7 +325,7 @@ h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1;margi
  <div class="levar" id="levarList"></div>
  <div class="meter brk">
   <div class="pct"><span class="seg" id="segPct" style="height:100%;display:flex"></span><span class="pc">%</span></div>
-  <div><div class="rwrap"><span class="rider" id="rider" style="left:0"></span></div><div class="track"><i id="fill" style="width:0"></i></div><p class="prog" id="prog"></p></div>
+  <div><div class="tw"><span class="rider" id="rider" style="left:0"></span><div class="track"><i id="fill" style="width:0"></i></div></div><p class="prog" id="prog"></p></div>
  </div>
  <div class="ready" id="ready" aria-live="polite">
   <div><h3 class="worn">Malas prontas!</h3><p>A LIA já fechou a dela também. Agora é só contar os dias até o dia 15.</p></div>
@@ -491,7 +491,7 @@ let ready0=false;
 function renderList(){
  $('levarList').innerHTML=items.map((t,i)=>`<button type="button" class="chk" data-i="${i}" aria-pressed="${!!saved[i]}"><i></i>${t}</button>`).join('');
  const n=items.filter((_,i)=>saved[i]).length,pc=Math.round(n/items.length*100);
- seg($('segPct'),String(pc).padStart(2,'0'));$('fill').style.width=pc+'%';$('rider').style.left=pc+'%';
+ seg($('segPct'),String(pc).padStart(2,'0'));$('fill').style.width=pc+'%';$('rider').style.left=pc+'%';$('rider').style.transform='translateX(-'+pc+'%)';
  $('prog').textContent=pc===100?'Tudo pronto pro dia 15!':n+' de '+items.length+' itens na mala';
  const r=$('ready'),was=r.classList.contains('show');r.classList.toggle('show',pc===100);
  if(pc===100&&!was&&ready0){confetti();say('Malas prontas! Agora sim, modo férias.')}
