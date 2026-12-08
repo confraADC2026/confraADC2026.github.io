@@ -152,9 +152,6 @@ h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1;margi
 .eye .lid{position:absolute;inset:-12%;border-radius:50%;background:#1d1713;transform:scaleY(0);transform-origin:50% 40%}
 .blink .eye .lid{animation:blink .22s ease-in-out}
 .fx{position:absolute;pointer-events:none;overflow:visible}
-.snd{position:absolute;z-index:7;left:50%;transform:translateX(-50%);bottom:-7%;white-space:nowrap;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border:0;border-radius:999px;background:var(--or);color:#111;font:italic 900 17px 'Barlow Condensed',sans-serif;text-transform:uppercase;cursor:pointer;box-shadow:0 8px 18px rgba(0,0,0,.45)}
-.snd svg{width:20px;height:20px}
-.snd.on{background:#f3efe8}
 .nstack{position:absolute;z-index:6;left:-2%;top:60%;pointer-events:none}
 .notif{display:block;white-space:nowrap;padding:8px 12px;border-radius:12px 12px 12px 3px;background:#f3efe8;color:#111;font:800 15px/1.1 'Barlow Condensed',sans-serif;box-shadow:0 8px 18px rgba(0,0,0,.5);opacity:0;transform:rotate(-3deg)}
 .notif.go{animation:notif 3s cubic-bezier(.2,1.2,.4,1) forwards}
@@ -203,7 +200,6 @@ h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1;margi
    <button class="liabtn" id="liaBtn" type="button" aria-label="Falar com a LIA"><span class="enter" id="liaEnter"><span class="tilt"><span class="lfig" id="liaFig"><img id="liaImg" src="img/lia_fala_poster.webp" alt="LIA, mascote da ADC TEC" width="448" height="932"><video id="liaVid" muted loop playsinline preload="auto" hidden aria-label="LIA falando"></video><span id="liaFx"></span></span></span></span></button>
    <p class="bubble" id="liaSay" aria-live="polite">Faltam 7 dias!</p>
    <div class="nstack" id="nbox"></div>
-   <button class="snd" id="snd" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path id="sndW" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span id="sndT">Ouvir a LIA</span></button>
    <div class="moods" id="moods" hidden></div>
   </div>
  </div>
@@ -489,7 +485,7 @@ tick();setInterval(tick,1000);
 
 // ---------- LIA do dia ----------
 const POSES={
- 7:{video:'lia_fala',img:'lia_fala_poster',w:448,hh:932,h:'90%',a:'',fx:'talk',eyes:[],at:[0,0],fallback:{img:'p_maos',w:627,hh:1300,eyes:[[34.6,25.4,17.1,8.8],[76,25.8,15.2,8.7]],fx:'tic',at:[88,12]},say:'Faltam 7 dias! Toca em ouvir que eu tenho um recado pra você.',tag:'08/12'},
+ 7:{video:'lia_fala',img:'lia_fala_poster',w:448,hh:932,h:'90%',a:'',fx:'talk',eyes:[],at:[0,0],fallback:{img:'p_maos',w:627,hh:1300,eyes:[[34.6,25.4,17.1,8.8],[76,25.8,15.2,8.7]],fx:'tic',at:[88,12]},say:'Faltam 7 dias! Já tô contando os minutos.',tag:'08/12'},
  6:{img:'p_cafe',w:738,hh:1002,h:'78%',b:'0%',a:'pose-still',fx:'steam',eyes:[[36.1,36.9,17.6,13.9],[70.8,36.7,14.2,13.9]],at:[51,40],say:'6 dias. Café pra aguentar a ansiedade.',tag:'09/12'},
  5:{img:'p_agua',w:681,hh:1121,h:'90%',x:'3%',a:'pose-sway',fx:'water',eyes:[[32.2,18.1,13.4,6.9]],at:[56,26],say:'5 dias! Já tô me hidratando pro sol da piscina.',tag:'10/12'},
  4:{img:'p_celular',w:530,hh:1109,h:'90%',a:'pose-sway',fx:'phone',eyes:[[15.3,26.6,11.3,8.6],[53.7,25.6,13,8.8]],at:[12,45],say:'4 dias! Já salvei a data na agenda do celular.',tag:'11/12'},
@@ -526,16 +522,14 @@ function buildFx(p){
  if(p.fx==='confetti'){const cb=$('cbox');const cols=['#ff7a00','#f3efe8','#ffd34d','#111'];const go=()=>{for(const [x,y] of p.at)for(let i=0;i<9;i++){const c=document.createElement('span');c.className='puff go';c.style.cssText=`${pct(x,y)};background:${cols[i%4]};--dx:${(Math.random()*120-60)|0}px;--dy:${(-Math.random()*110-20)|0}px`;cb.appendChild(c);setTimeout(()=>c.remove(),1200)}};timers.push(setTimeout(go,900));timers.push(setInterval(go,2600))}
 }
 const alphaOK=!(/iPad|iPhone|iPod/.test(navigator.userAgent)||(/^((?!chrome|android|crios|fxios|edg).)*safari/i.test(navigator.userAgent)));
-const liaVid=$('liaVid'),snd=$('snd');
-function setSnd(on){snd.classList.toggle('on',on);$('sndT').textContent=on?'Silenciar':'Ouvir a LIA';$('sndW').style.display=on?'':'none'}
-snd.addEventListener('click',e=>{e.stopPropagation();const on=liaVid.muted;liaVid.muted=!on;if(on){liaVid.currentTime=0;liaVid.play().catch(()=>{})}setSnd(on)});
+const liaVid=$('liaVid');
 liaVid.addEventListener('playing',()=>{liaImg.hidden=true;liaVid.hidden=false});
 function drawLia(anim){
  let p=POSES[moodKey];clearT();
  const useVid=!!p.video&&alphaOK;
  if(p.video&&!useVid)p={...p,...p.fallback};
  liaImg.src='img/'+p.img+'.webp';liaImg.width=p.w;liaImg.height=p.hh;liaImg.hidden=false;
- liaVid.pause();liaVid.hidden=true;liaVid.muted=true;setSnd(false);snd.hidden=!useVid;
+ liaVid.pause();liaVid.hidden=true;
  if(useVid){liaVid.width=p.w;liaVid.height=p.hh;if(!liaVid.src.includes(p.video))liaVid.src='img/'+p.video+'.webm';liaVid.play().catch(()=>{})}
  liaBtn.style.setProperty('--lh',p.h);liaBtn.style.setProperty('--lb',p.b||'2.5%');liaBtn.style.setProperty('--lx',p.x||'0%');
  stage.classList.toggle('bust',!!p.b);$('liaShadow').style.display=p.b?'none':'';
