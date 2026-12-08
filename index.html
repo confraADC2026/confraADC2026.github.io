@@ -402,20 +402,13 @@ h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1;margi
 .foot p{margin:14px 0 0;color:var(--mute);font-size:15px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);visibility:hidden;background:var(--or);color:#111;padding:12px 22px;font:italic 800 18px 'Barlow Condensed',sans-serif;text-transform:uppercase;transition:transform .25s,visibility .25s;z-index:30;border-radius:999px}
 .toast.on{transform:translateX(-50%) translateY(0);visibility:visible}
-.guide{position:fixed;right:12px;bottom:0;z-index:25;display:flex;align-items:flex-end;gap:4px;pointer-events:none;transform:translateY(110%);transition:transform .45s cubic-bezier(.3,1.4,.5,1)}
-.guide.on{transform:none}.guide.bye{display:none}
-.gbody{width:96px;height:136px;background:url(img/p_aceno.webp) center bottom/contain no-repeat;filter:drop-shadow(0 6px 12px rgba(0,0,0,.6));pointer-events:auto;cursor:pointer;border:0;padding:0;background-color:transparent}
-.gsay{position:relative;max-width:min(240px,60vw);margin-bottom:84px;padding:10px 14px;background:#f3efe8;color:#111;border-radius:14px;font:800 16px/1.2 'Barlow Condensed',sans-serif;box-shadow:0 8px 20px rgba(0,0,0,.5);pointer-events:auto}
-.gsay::after{content:"";position:absolute;right:-10px;bottom:14px;border:10px solid transparent;border-left-color:#f3efe8;border-right:0}
-.gx{position:absolute;top:-10px;left:-10px;width:28px;height:28px;border-radius:50%;border:2px solid #111;background:var(--or);color:#111;font:800 15px/1 Barlow,sans-serif;cursor:pointer;display:grid;place-items:center;padding:0}
-.wig .gbody{animation:hop .6s ease}
 </style>
 <footer class="foot">
  <p class="big worn">Desliga o trabalho. <span>Liga a confra.</span></p>
  <p>ADC TEC · Confraternização 2026 · 15 de dezembro · Chácara Haras Lumini</p>
 </footer>
 <div class="toast" id="toast" role="status"></div>
-<div class="guide" id="guide"><div class="gsay"><button class="gx" id="gx" type="button" aria-label="Esconder a LIA">×</button><span id="gtxt" aria-live="polite">Oi! Eu sou a LIA.</span></div><button class="gbody" id="gbody" type="button" aria-label="Falar com a LIA"></button></div>
+
 
 <script>
 {
@@ -478,15 +471,7 @@ function hop(el){if(reduce)return;el.classList.remove('hop','wig');void el.offse
 liaBtn.addEventListener('click',()=>{li=(li+1)%lines().length;liaSay.textContent=lines()[li];hop(stage)});
 if(location.hash==='#lia-preview'){const mb=$('moods');mb.hidden=false;const keys=[7,6,5,4,3,2,1,0,-1];const paint=()=>{mb.innerHTML=keys.map(k=>`<button type="button" data-k="${k}" aria-pressed="${k==moodKey}">${POSES[k].tag}</button>`).join('')};paint();mb.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;moodKey=+b.dataset.k;li=0;drawLia(true);liaSay.textContent=POSES[moodKey].say;paint()});}
 
-// ---------- guia ----------
-const guide=$('guide'),gtxt=$('gtxt');
-function say(t){if(guide.classList.contains('bye'))return;gtxt.textContent=t;hop(guide)}
-const tips={local:'Anota aí: Haras Lumini, em SBC. O Waze leva direitinho!',espaco:'Já tô de olho no tobogã. E você?',dia:'Tem churrasco do Barba e amigo ladrão. Já escondi meu presente!',levar:'Marca os itens que eu arrumo a mala com você!',combinados:'Combinado não sai caro: nada colado na parede, hein!',quiz:'Vamos ver se você sabe o que pode e o que não pode!'};
-new IntersectionObserver(es=>{for(const e of es)guide.classList.toggle('on',!e.isIntersecting)},{threshold:0}).observe($('topo'));
-const secIO=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting&&tips[e.target.id])say(tips[e.target.id])},{threshold:.35});
-Object.keys(tips).forEach(id=>{const el=$(id);if(el)secIO.observe(el)});
-$('gbody').addEventListener('click',()=>{li=(li+1)%lines().length;say(lines()[li])});
-$('gx').addEventListener('click',()=>guide.classList.add('bye'));
+function say(){}
 
 // ---------- espaço ----------
 const photos=[['piscina','Piscina','Área adulta e infantil, cercada de verde'],['quiosque','Quiosque','Sombra de sapê ao lado da água'],['tobogua','Tobogã','Direto na piscina'],['salao','Salão coberto','Mesas e cadeiras pra todo mundo'],['jogos','Salão de jogos','Pingue-pongue e sinuca'],['redario','Redário','Rede, palmeira e sossego'],['campo','Campo de futebol','Pro clássico da firma']];
