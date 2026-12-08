@@ -26,7 +26,7 @@ body{margin:0;background:var(--bg) var(--grain);color:var(--ink);font:17px/1.55 
 a{color:inherit}
 h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1;margin:0;text-transform:uppercase;text-wrap:balance}
 .worn{-webkit-mask-image:var(--wear);mask-image:var(--wear);-webkit-mask-size:260px;mask-size:260px}
-.band{position:relative;padding:clamp(48px,7vw,96px) max(5vw,16px)}
+.band{position:relative;padding:clamp(48px,7vw,96px) max(5vw,18px)}
 .wrap{max-width:1240px;margin:0 auto;position:relative}
 .ht{display:flex;align-items:flex-end;gap:18px;flex-wrap:wrap}
 .ht h2{font-size:clamp(40px,6vw,68px);color:var(--ink)}
@@ -52,13 +52,13 @@ h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1;margi
 
 <style>
 .nav{position:sticky;top:0;z-index:20;background:rgba(11,11,11,.94);backdrop-filter:blur(8px);border-bottom:3px solid var(--or)}
-.nav .wrap{display:flex;align-items:center;gap:20px;padding:8px max(5vw,16px);flex-wrap:wrap;max-width:none}
+.nav .wrap{display:flex;align-items:center;gap:16px;padding:8px max(5vw,18px);flex-wrap:nowrap;max-width:none}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 15px/1 Barlow,sans-serif;letter-spacing:.06em}
 .logo span{display:block;text-align:center}.logo b{display:block;color:var(--or);font-weight:600}
 .links{display:flex;gap:2px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
 .links a{flex:none;padding:10px 12px;font:italic 800 17px 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.03em;text-decoration:none;color:var(--mute)}
 .links a:hover{color:var(--or)}
-@media(max-width:600px){.links{margin-left:0;width:100%}}
+@media(max-width:600px){.logo{font-size:13px}.links{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}.links a{font-size:15px;padding:10px 9px}}
 </style>
 <nav class="nav"><div class="wrap">
  <a class="logo" href="#topo"><span>ADC<b>TEC</b></span></a>
@@ -66,7 +66,7 @@ h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1;margi
 </div></nav>
 
 <style>
-.hero{position:relative;overflow:hidden;padding:clamp(28px,4vw,56px) max(4vw,16px) 0}
+.hero{position:relative;overflow:hidden;padding:clamp(28px,4vw,56px) max(5vw,18px) 0}
 .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 45% at 50% 40%,rgba(255,122,0,.12),transparent 70%);pointer-events:none}
 .hgrid{position:relative;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.25fr) minmax(0,1fr);gap:clamp(12px,2vw,28px);max-width:1320px;margin:0 auto;align-items:center}
 .side{position:relative;display:grid;gap:clamp(30px,5vw,60px)}
@@ -75,7 +75,8 @@ h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1;margi
 .side .t1+.tape{top:-10px;right:14%;transform:rotate(12deg)}
 .xmark{position:absolute;left:-2%;top:-30px;width:120px;z-index:4;opacity:.95}
 .dots{position:absolute;right:6%;top:44%;width:70px;opacity:.85}
-.poster{position:relative;text-align:center;padding-bottom:10px}
+.poster{--colw:min(100%,440px);position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding-bottom:10px}
+.poster>*{max-width:100%}
 .plogo{display:flex;align-items:center;justify-content:center;gap:14px;font:400 clamp(22px,2.4vw,30px)/.92 Barlow,sans-serif;letter-spacing:.02em}
 .plogo::before,.plogo::after{content:"";width:clamp(40px,8vw,110px);height:3px;background:linear-gradient(90deg,transparent,var(--ink))}
 .plogo::after{background:linear-gradient(-90deg,transparent,var(--ink))}
@@ -91,19 +92,20 @@ h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1;margi
 .off svg{width:.92em;height:.92em;flex:none;margin-top:.04em}
 .drip{position:absolute;right:16%;bottom:-26px;width:30px}
 .date{margin-top:22px;position:relative;display:inline-block}
-.date .pill{font-size:clamp(22px,2.6vw,32px);padding:6px 24px}
+.date .pill{font-size:clamp(20px,2.6vw,32px);padding:6px 24px;justify-content:center}
 .rays{position:absolute;top:50%;width:46px;height:40px;transform:translateY(-50%)}
 .rays.l{right:calc(100% + 8px)}.rays.r{left:calc(100% + 8px);transform:translateY(-50%) scaleX(-1)}
-.board{position:relative;display:inline-block;margin:26px auto 0;padding:18px 26px 10px}
+.board{position:relative;display:block;width:var(--colw);margin:26px auto 0;padding:18px 20px 12px}
 .days{display:flex;justify-content:center;height:clamp(96px,13vw,168px)}
 .hms{display:flex;justify-content:center;align-items:center;gap:6px;height:clamp(28px,3.2vw,40px);margin-top:12px}
 .hms .lab{font:italic 700 13px 'Barlow Condensed',sans-serif;color:var(--mute);letter-spacing:.12em;margin:0 6px 0 2px;align-self:flex-end}
 .cr{margin-top:16px}
-.cr .pill{font-style:italic;text-transform:uppercase;letter-spacing:.3em;font-size:clamp(17px,2vw,24px);padding:8px 26px;border-width:3px}
-.mstripes{width:min(70%,340px);height:16px;margin:18px auto 0;background:repeating-linear-gradient(-60deg,var(--or) 0 12px,transparent 12px 22px)}
-.cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:22px 0 0}
+.cr{width:var(--colw)}.cr .pill{width:100%;justify-content:center;font-style:italic;text-transform:uppercase;letter-spacing:.3em;font-size:clamp(17px,2vw,24px);padding:8px 26px;border-width:3px}
+.mstripes{width:var(--colw);height:16px;margin:18px auto 0;background:repeating-linear-gradient(-60deg,var(--or) 0 12px,transparent 12px 22px)}
+.cta{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:var(--colw);margin:22px auto 0}
+.cta .btn{padding:10px 12px}
 @media(max-width:1060px){.hgrid{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}.side{display:none}}
-@media(max-width:700px){.hgrid{grid-template-columns:1fr}.crown{display:none}.offw .tape{width:64px;height:20px}.offw .tp1{display:none}.offw .tp2{right:-12px}.off{font-size:13vw}.confra{font-size:clamp(70px,22vw,120px)}.y26{font-size:clamp(84px,27vw,150px)}}
+@media(max-width:700px){.rays{display:none}.dwrap,.date,.date .pill{width:var(--colw)}.date .pill{width:100%}.hgrid{grid-template-columns:1fr}.crown{display:none}.offw .tape{width:64px;height:20px}.offw .tp1{display:none}.offw .tp2{right:-12px}.off{font-size:13vw}.confra{font-size:clamp(70px,22vw,120px)}.y26{font-size:clamp(84px,27vw,150px)}}
 </style>
 <header class="hero" id="topo">
  <div class="hgrid">
@@ -119,7 +121,7 @@ h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1;margi
     <span class="y26"><span class="worn">2026</span></span></h1>
    <div class="offw"><span class="off" role="img" aria-label="Off Mode"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="3.2" stroke-linecap="round"><path d="M12 3v8"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/></svg><span class="worn" aria-hidden="true">FF Mode</span></span>
     <svg class="drip" viewBox="0 0 30 40" aria-hidden="true"><path d="M4 0 h8 v22 a4 4 0 0 1 -8 0z M18 0 h6 v12 a3 3 0 0 1 -6 0z" fill="#ff7a00"/></svg></div>
-   <div><div class="date"><svg class="rays l" viewBox="0 0 46 40"><path d="M42 6 L26 14 M44 20 L22 20 M42 34 L26 26" stroke="#ff7a00" stroke-width="4" stroke-linecap="round"/></svg><span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="#f3efe8" stroke-width="2.2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><g fill="#f3efe8" stroke="none"><circle cx="8" cy="14" r="1.2"/><circle cx="12" cy="14" r="1.2"/><circle cx="16" cy="14" r="1.2"/><circle cx="8" cy="17.5" r="1.2"/><circle cx="12" cy="17.5" r="1.2"/></g></svg>15/12 · 08h às 18h</span><svg class="rays r" viewBox="0 0 46 40"><path d="M42 6 L26 14 M44 20 L22 20 M42 34 L26 26" stroke="#ff7a00" stroke-width="4" stroke-linecap="round"/></svg></div></div>
+   <div class="dwrap"><div class="date"><svg class="rays l" viewBox="0 0 46 40"><path d="M42 6 L26 14 M44 20 L22 20 M42 34 L26 26" stroke="#ff7a00" stroke-width="4" stroke-linecap="round"/></svg><span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="#f3efe8" stroke-width="2.2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><g fill="#f3efe8" stroke="none"><circle cx="8" cy="14" r="1.2"/><circle cx="12" cy="14" r="1.2"/><circle cx="16" cy="14" r="1.2"/><circle cx="8" cy="17.5" r="1.2"/><circle cx="12" cy="17.5" r="1.2"/></g></svg>15/12 · 08h às 18h</span><svg class="rays r" viewBox="0 0 46 40"><path d="M42 6 L26 14 M44 20 L22 20 M42 34 L26 26" stroke="#ff7a00" stroke-width="4" stroke-linecap="round"/></svg></div></div>
    <div class="board brk" aria-live="polite" aria-label="Contagem regressiva">
     <div class="days seg" id="segDays"></div>
     <div class="hms seg" id="segHms"></div>
@@ -162,7 +164,7 @@ h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1;margi
    <div class="moods" id="moods" hidden></div>
   </div>
  </div>
- <div class="stripes" style="margin:48px calc(-1*max(4vw,16px)) 0"></div>
+ <div class="stripes" style="margin:48px calc(-1*max(5vw,18px)) 0"></div>
 </header>
 
 <style>
@@ -426,7 +428,7 @@ const P={a:'14,4 46,4 40,12 20,12',b:'48,6 50,46 44,50 42,14',c:'50,54 52,94 44,
 function digit(ch){
  if(ch===':')return '<svg viewBox="0 0 22 100"><rect x="6" y="28" width="10" height="10" fill="#ff7a00"/><rect x="6" y="62" width="10" height="10" fill="#ff7a00"/></svg>';
  const on=SEGS[ch]||'';
- return `<svg viewBox="0 0 60 100"><g transform="skewX(-7) translate(8 0)">${Object.keys(P).map(k=>`<polygon points="${P[k]}" fill="${on.includes(k)?'#ff7a00':'#2a1a0c'}" ${on.includes(k)?'filter="url(#segGlow)"':''}/>`).join('')}</g></svg>`;
+ return `<svg viewBox="0 0 60 100"><g transform="skewX(-7) translate(8 0)">${Object.keys(P).map(k=>`<polygon points="${P[k]}" fill="${on.includes(k)?'#ff7a00':'rgba(255,122,0,.06)'}" ${on.includes(k)?'filter="url(#segGlow)"':''}/>`).join('')}</g></svg>`;
 }
 const seg=(el,str)=>{el.innerHTML=[...String(str)].map(digit).join('')};
 document.body.insertAdjacentHTML('afterbegin','<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="segGlow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></svg>');
