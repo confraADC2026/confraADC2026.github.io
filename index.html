@@ -142,8 +142,8 @@ h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1;margi
 .liabtn .enter.in{animation:drop .9s cubic-bezier(.3,1.4,.5,1) both}
 .liabtn .tilt{transform:translate(calc(var(--px,0)*10px),calc(var(--py,0)*6px)) rotate(calc(var(--px,0)*3deg));transition:transform .5s cubic-bezier(.2,.8,.3,1);transform-origin:50% 100%}
 .liabtn .lfig{width:max-content;animation:float 3.2s ease-in-out infinite;transform-origin:50% 100%}
-.liabtn img,.liabtn video{display:block;height:100%;width:auto;max-width:none;filter:drop-shadow(0 18px 20px rgba(0,0,0,.6))}
-.bust .liabtn img,.bust .liabtn video{-webkit-mask-image:linear-gradient(#000 74%,transparent 98%);mask-image:linear-gradient(#000 74%,transparent 98%)}
+.liabtn img{display:block;height:100%;width:auto;max-width:none;filter:drop-shadow(0 18px 20px rgba(0,0,0,.6))}
+.bust .liabtn img{-webkit-mask-image:linear-gradient(#000 74%,transparent 98%);mask-image:linear-gradient(#000 74%,transparent 98%)}
 .pose-sway .lfig{animation:sway 3.4s ease-in-out infinite!important}.pose-bounce .lfig{animation:bounce 1.3s ease-in-out infinite!important}.pose-still .lfig{animation:breathe 4s ease-in-out infinite!important}.pose-wave .lfig{animation:wave 1.6s ease-in-out infinite!important}
 .hop .lfig{animation:hop .6s ease!important}
 .lfig.swap{animation:swapin .5s cubic-bezier(.3,1.5,.5,1)!important}
@@ -197,7 +197,7 @@ h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1;margi
   <div class="stage" id="stage">
    <div class="halo"></div>
    <div class="shadow" id="liaShadow"></div>
-   <button class="liabtn" id="liaBtn" type="button" aria-label="Falar com a LIA"><span class="enter" id="liaEnter"><span class="tilt"><span class="lfig" id="liaFig"><img id="liaImg" src="img/lia_fala_poster.webp" alt="LIA, mascote da ADC TEC" width="448" height="932"><video id="liaVid" muted loop playsinline preload="auto" hidden aria-label="LIA se mexendo"></video><span id="liaFx"></span></span></span></span></button>
+   <button class="liabtn" id="liaBtn" type="button" aria-label="Falar com a LIA"><span class="enter" id="liaEnter"><span class="tilt"><span class="lfig" id="liaFig"><img id="liaImg" src="img/p_celular.webp" alt="LIA, mascote da ADC TEC" width="530" height="1109"><span id="liaFx"></span></span></span></span></button>
    <p class="bubble" id="liaSay" aria-live="polite">Faltam 7 dias!</p>
    <div class="nstack" id="nbox"></div>
    <div class="moods" id="moods" hidden></div>
@@ -485,10 +485,10 @@ tick();setInterval(tick,1000);
 
 // ---------- LIA do dia ----------
 const POSES={
- 7:{video:'lia_mov',img:'lia_fala_poster',w:448,hh:932,h:'90%',a:'',fx:'talk',eyes:[],at:[0,0],fallback:{img:'p_maos',w:627,hh:1300,eyes:[[34.6,25.4,17.1,8.8],[76,25.8,15.2,8.7]],fx:'tic',at:[88,12]},say:'Faltam 7 dias! Já tô contando os minutos.',tag:'08/12'},
+ 7:{img:'p_celular',w:530,hh:1109,h:'90%',a:'pose-sway',fx:'phone',eyes:[[15.3,26.6,11.3,8.6],[53.7,25.6,13,8.8]],at:[12,45],say:'Faltam 7 dias! Já salvei a data na agenda do celular.',tag:'08/12'},
  6:{img:'p_cafe',w:738,hh:1002,h:'78%',b:'0%',a:'pose-still',fx:'steam',eyes:[[36.1,36.9,17.6,13.9],[70.8,36.7,14.2,13.9]],at:[51,40],say:'6 dias. Café pra aguentar a ansiedade.',tag:'09/12'},
  5:{img:'p_agua',w:681,hh:1121,h:'90%',x:'3%',a:'pose-sway',fx:'water',eyes:[[32.2,18.1,13.4,6.9]],at:[56,26],say:'5 dias! Já tô me hidratando pro sol da piscina.',tag:'10/12'},
- 4:{img:'p_celular',w:530,hh:1109,h:'90%',a:'pose-sway',fx:'phone',eyes:[[15.3,26.6,11.3,8.6],[53.7,25.6,13,8.8]],at:[12,45],say:'4 dias! Já salvei a data na agenda do celular.',tag:'11/12'},
+ 4:{img:'p_maos',w:627,hh:1300,h:'92%',a:'pose-still',fx:'tic',eyes:[[34.6,25.4,17.1,8.8],[76,25.8,15.2,8.7]],at:[88,12],say:'4 dias… comportada, contando os minutos.',tag:'11/12'},
  3:{img:'p_bandeja',w:754,hh:1040,h:'84%',b:'0%',a:'pose-still',fx:'steam',eyes:[[34.3,34.1,15.5,12.7],[68.5,33.8,12.5,12.4]],at:[42,72],say:'3 dias! Treinando pro almoço com churrasco do Barba.',tag:'12/12'},
  2:{img:'p_bracos',w:812,hh:1125,h:'86%',a:'pose-bounce',fx:'confetti',eyes:[[35.6,25.3,10.8,8.8],[63.2,25.2,11.1,8.7]],at:[[6,43],[95,41]],say:'2 dias! Quem vem? Eu vou!',tag:'13/12'},
  1:{img:'p_aceno',w:622,hh:870,h:'72%',x:'2%',a:'pose-wave',fx:'wave',eyes:[[23.4,30.5,12.5,9.9],[53.9,26,12.9,10.2]],at:[90,30],say:'É amanhã! Tchau, escritório!',tag:'14/12'},
@@ -521,16 +521,9 @@ function buildFx(p){
  if(p.fx==='phone'){let n=0;const nb=$('nbox');const pop=()=>{nb.innerHTML=`<span class="notif go">${NOTIFS[n++%NOTIFS.length]}</span>`};timers.push(setTimeout(pop,900));timers.push(setInterval(pop,3200))}
  if(p.fx==='confetti'){const cb=$('cbox');const cols=['#ff7a00','#f3efe8','#ffd34d','#111'];const go=()=>{for(const [x,y] of p.at)for(let i=0;i<9;i++){const c=document.createElement('span');c.className='puff go';c.style.cssText=`${pct(x,y)};background:${cols[i%4]};--dx:${(Math.random()*120-60)|0}px;--dy:${(-Math.random()*110-20)|0}px`;cb.appendChild(c);setTimeout(()=>c.remove(),1200)}};timers.push(setTimeout(go,900));timers.push(setInterval(go,2600))}
 }
-const alphaOK=!(/iPad|iPhone|iPod/.test(navigator.userAgent)||(/^((?!chrome|android|crios|fxios|edg).)*safari/i.test(navigator.userAgent)));
-const liaVid=$('liaVid');
-liaVid.addEventListener('playing',()=>{liaImg.hidden=true;liaVid.hidden=false});
 function drawLia(anim){
- let p=POSES[moodKey];clearT();
- const useVid=!!p.video&&alphaOK;
- if(p.video&&!useVid)p={...p,...p.fallback};
- liaImg.src='img/'+p.img+'.webp';liaImg.width=p.w;liaImg.height=p.hh;liaImg.hidden=false;
- liaVid.pause();liaVid.hidden=true;
- if(useVid){liaVid.width=p.w;liaVid.height=p.hh;if(!liaVid.src.includes(p.video))liaVid.src='img/'+p.video+'.webm';liaVid.play().catch(()=>{})}
+ const p=POSES[moodKey];clearT();
+ liaImg.src='img/'+p.img+'.webp';liaImg.width=p.w;liaImg.height=p.hh;
  liaBtn.style.setProperty('--lh',p.h);liaBtn.style.setProperty('--lb',p.b||'2.5%');liaBtn.style.setProperty('--lx',p.x||'0%');
  stage.classList.toggle('bust',!!p.b);$('liaShadow').style.display=p.b?'none':'';
  stage.classList.remove('pose-sway','pose-bounce','pose-still','pose-wave');if(p.a)stage.classList.add(p.a);
