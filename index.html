@@ -142,7 +142,6 @@ h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1;margi
 .liabtn img.swap{animation:swapin .5s cubic-bezier(.3,1.5,.5,1)}
 .bubble{position:absolute;z-index:5;left:-4%;top:0;max-width:56%;margin:0;padding:12px 16px;background:#f3efe8;color:#111;font:800 clamp(17px,1.8vw,20px)/1.15 'Barlow Condensed',sans-serif;border-radius:14px;box-shadow:0 10px 24px rgba(0,0,0,.5);transform:rotate(-2deg)}
 .bubble::after{content:"";position:absolute;right:26px;bottom:-14px;border:14px solid transparent;border-top-color:#f3efe8;border-bottom:0}
-.arrow{position:absolute;z-index:4;right:2%;bottom:-2%;width:120px;transform:rotate(-8deg)}
 .moods{position:absolute;z-index:6;left:0;right:0;bottom:-60px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
 .moods button{min-height:36px;padding:4px 10px;border:2px solid var(--or);background:#111;color:var(--ink);font:700 15px 'Barlow Condensed',sans-serif;cursor:pointer;border-radius:999px}
 .moods button[aria-pressed=true]{background:var(--or);color:#111}
@@ -159,7 +158,6 @@ h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1;margi
    <div class="shadow" id="liaShadow"></div>
    <button class="liabtn" id="liaBtn" type="button" aria-label="Falar com a LIA"><img id="liaImg" src="img/p_celular.webp" alt="LIA, mascote da ADC TEC" width="530" height="1109"></button>
    <p class="bubble" id="liaSay" aria-live="polite">Faltam 7 dias!</p>
-   <svg class="arrow" viewBox="0 0 120 60" aria-hidden="true"><path d="M6 50 C40 52 80 40 108 12" fill="none" stroke="#f3efe8" stroke-width="5" stroke-linecap="round"/><path d="M84 10 L110 10 L106 36" fill="none" stroke="#f3efe8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
    <div class="moods" id="moods" hidden></div>
   </div>
  </div>
