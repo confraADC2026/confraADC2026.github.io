@@ -197,7 +197,7 @@ h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1;margi
   <div class="stage" id="stage">
    <div class="halo"></div>
    <div class="shadow" id="liaShadow"></div>
-   <button class="liabtn" id="liaBtn" type="button" aria-label="Falar com a LIA"><span class="enter" id="liaEnter"><span class="tilt"><span class="lfig" id="liaFig"><img id="liaImg" src="img/lia_fala_poster.webp" alt="LIA, mascote da ADC TEC" width="448" height="932"><video id="liaVid" muted loop playsinline preload="auto" hidden aria-label="LIA falando"></video><span id="liaFx"></span></span></span></span></button>
+   <button class="liabtn" id="liaBtn" type="button" aria-label="Falar com a LIA"><span class="enter" id="liaEnter"><span class="tilt"><span class="lfig" id="liaFig"><img id="liaImg" src="img/lia_fala_poster.webp" alt="LIA, mascote da ADC TEC" width="448" height="932"><video id="liaVid" muted loop playsinline preload="auto" hidden aria-label="LIA se mexendo"></video><span id="liaFx"></span></span></span></span></button>
    <p class="bubble" id="liaSay" aria-live="polite">Faltam 7 dias!</p>
    <div class="nstack" id="nbox"></div>
    <div class="moods" id="moods" hidden></div>
@@ -485,7 +485,7 @@ tick();setInterval(tick,1000);
 
 // ---------- LIA do dia ----------
 const POSES={
- 7:{video:'lia_fala',img:'lia_fala_poster',w:448,hh:932,h:'90%',a:'',fx:'talk',eyes:[],at:[0,0],fallback:{img:'p_maos',w:627,hh:1300,eyes:[[34.6,25.4,17.1,8.8],[76,25.8,15.2,8.7]],fx:'tic',at:[88,12]},say:'Faltam 7 dias! Já tô contando os minutos.',tag:'08/12'},
+ 7:{video:'lia_mov',img:'lia_fala_poster',w:448,hh:932,h:'90%',a:'',fx:'talk',eyes:[],at:[0,0],fallback:{img:'p_maos',w:627,hh:1300,eyes:[[34.6,25.4,17.1,8.8],[76,25.8,15.2,8.7]],fx:'tic',at:[88,12]},say:'Faltam 7 dias! Já tô contando os minutos.',tag:'08/12'},
  6:{img:'p_cafe',w:738,hh:1002,h:'78%',b:'0%',a:'pose-still',fx:'steam',eyes:[[36.1,36.9,17.6,13.9],[70.8,36.7,14.2,13.9]],at:[51,40],say:'6 dias. Café pra aguentar a ansiedade.',tag:'09/12'},
  5:{img:'p_agua',w:681,hh:1121,h:'90%',x:'3%',a:'pose-sway',fx:'water',eyes:[[32.2,18.1,13.4,6.9]],at:[56,26],say:'5 dias! Já tô me hidratando pro sol da piscina.',tag:'10/12'},
  4:{img:'p_celular',w:530,hh:1109,h:'90%',a:'pose-sway',fx:'phone',eyes:[[15.3,26.6,11.3,8.6],[53.7,25.6,13,8.8]],at:[12,45],say:'4 dias! Já salvei a data na agenda do celular.',tag:'11/12'},
