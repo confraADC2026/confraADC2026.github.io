@@ -62,7 +62,7 @@ h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1;margi
 </style>
 <nav class="nav"><div class="wrap">
  <a class="logo" href="#topo"><span>ADC<b>TEC</b></span></a>
- <div class="links"><a href="#local">Local</a><a href="#espaco">O espaço</a><a href="#dia">Programação</a><a href="#levar">O que levar</a><a href="#combinados">Combinados</a><a href="#quiz">Quiz</a></div>
+ <div class="links"><a href="#local">Local</a><a href="#espaco">O espaço</a><a href="#dia">Programação</a><a href="#cardapio">Cardápio</a><a href="#levar">O que levar</a><a href="#combinados">Combinados</a><a href="#quiz">Quiz</a></div>
 </div></nav>
 
 <style>
@@ -282,10 +282,34 @@ h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1;margi
 .act{padding:18px 18px 16px;background:#121212;border-left:4px solid var(--or)}
 .act b{display:block;font:italic 800 21px 'Barlow Condensed',sans-serif;text-transform:uppercase}
 .act span{color:var(--mute);font-size:15px}
+.aviso{position:relative;margin-top:44px;padding:22px 24px 20px;background:var(--or);color:#111;clip-path:polygon(0 3%,6% 0,22% 2%,40% 0,62% 2.5%,80% 0,100% 2%,99% 50%,100% 97%,80% 100%,58% 98%,36% 100%,16% 97.5%,0 100%,1% 50%)}
+.aviso .tagb{background:#111;color:var(--or)}
+.aviso ul{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.aviso li{font-size:16.5px;line-height:1.45;padding-left:22px;position:relative}
+.aviso li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:10px;background:#111;transform:rotate(45deg)}
+.aviso b{font-weight:700}
+.menus{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:24px;margin-top:40px;align-items:start}
+.menu{padding:clamp(22px,3vw,36px);background:#121212}
+.mh{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.pill.mini{font-size:16px;padding:4px 14px;border-width:3px}
+.menu h3{font-size:clamp(34px,4vw,48px);margin-top:12px}
+.menu h3 em{font-style:normal;color:var(--or)}
+.ms{color:var(--mute);margin:6px 0 0}
+.menu h4{margin:22px 0 8px;font:italic 800 19px 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--or)}
+.ml{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.ml li{padding-left:18px;position:relative}.ml li::before{content:"";position:absolute;left:0;top:.6em;width:8px;height:8px;border-radius:50%;background:var(--or)}
+.dcols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.md{margin:0;color:var(--mute);font-size:15.5px}
+.dl{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.dl li{font-size:15px;line-height:1.4;color:var(--mute)}
+.dl b{display:block;font:italic 800 18px 'Barlow Condensed',sans-serif;text-transform:uppercase;color:var(--ink);letter-spacing:.02em}
+.sa{padding:4px 0 0 22px;border-left:3px solid var(--or)}
+@media(max-width:980px){.menus{grid-template-columns:1fr}}
+@media(max-width:560px){.dcols{grid-template-columns:1fr}.sa{padding-left:16px}}
 .gift{position:relative;overflow:hidden;margin-top:48px;padding:clamp(24px,3.4vw,44px) clamp(24px,3.4vw,44px) 0;background:#121212;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:end}
 .gtext{position:relative;padding-bottom:clamp(24px,3.4vw,44px)}
 .gift::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 80% at 92% 100%,rgba(255,122,0,.28),transparent 70%)}
-.gift .tagb{position:relative;display:inline-block;padding:4px 16px;background:var(--or);color:#111;font:italic 400 22px/1.1 Anton,sans-serif;text-transform:uppercase;clip-path:var(--brush)}
+.tagb{position:relative;display:inline-block;padding:4px 16px;background:var(--or);color:#111;font:italic 400 22px/1.1 Anton,sans-serif;text-transform:uppercase;clip-path:var(--brush)}
 .gift h3{position:relative;font-size:clamp(44px,6vw,76px);margin-top:10px}
 .gift p.s{position:relative;color:var(--mute);margin:8px 0 20px;max-width:56ch}
 .steps{position:relative;list-style:none;margin:0;padding:0;max-width:640px;display:grid;gap:14px;counter-reset:st}
@@ -299,10 +323,12 @@ h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1;margi
  <div class="ht"><h2 class="worn">Como vai ser <em>o dia</em></h2></div>
  <div class="day">
   <ol class="tl">
-   <li><span class="tm seg" data-seg="08:00"></span><b>Portões abertos</b><span class="d">Chegou, desligou.</span></li>
+   <li><span class="tm seg" data-seg="08:00"></span><b>Portões abertos</b><span class="d">Chegou, desligou. Venha já alimentado: não teremos café da manhã.</span></li>
    <li><span class="tw worn">Manhã</span><b>Piscina, jogos e resenha</b><span class="d">Cada um no seu ritmo: tobogã, pingue-pongue, futebol ou rede.</span></li>
-   <li><span class="tw worn">Almoço</span><b>Churrasco do Barba</b><span class="d">Na brasa, com garçom servindo.</span></li>
+   <li><span class="tm seg" data-seg="11:00"></span><b>Bar de drinks aberto</b><span class="d">Das 11h às 15h, com opções com e sem álcool.</span></li>
+   <li><span class="tm seg" data-seg="12:00"></span><b>Churrasco do Barba</b><span class="d">Almoço servido das 12h às 16h.</span></li>
    <li><span class="tw worn">Amigo ladrão</span><b>A hora mais traiçoeira</b><span class="d">Traga seu presente embrulhado e prepare o coração.</span></li>
+   <li><span class="tm seg" data-seg="17:00"></span><b>Levantar acampamento</b><span class="d">Hora de recolher as coisas e começar a arrumar.</span></li>
    <li><span class="tm seg" data-seg="18:00"></span><b>Encerramento</b><span class="d">Horário final do espaço, sem tolerância.</span></li>
   </ol>
   <div class="acts">
@@ -313,6 +339,60 @@ h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1;margi
    <div class="act"><b>Salão coberto</b><span>Mesas e cadeiras, protegido se chover.</span></div>
    <div class="act"><b>Churrasqueira e cozinha</b><span>Estrutura completa no salão de festas.</span></div>
   </div>
+ </div>
+
+ <div class="aviso">
+  <span class="tagb">Importante</span>
+  <ul>
+   <li><b>Não teremos café da manhã.</b> Venha de barriguinha cheia: o almoço só é liberado a partir das 12h.</li>
+   <li><b>Restrição alimentar?</b> Se você, seu acompanhante ou seus filhos têm restrição, leve a própria alimentação.</li>
+   <li><b>Bebeu, vai de carona.</b> Combine a volta antes de ir.</li>
+  </ul>
+ </div>
+ <div class="menus" id="cardapio">
+  <article class="menu brk">
+   <div class="mh"><span class="tagb">Almoço</span><span class="pill mini">12h às 16h</span></div>
+   <h3 class="worn">Churrasco do <em>Barba</em></h3>
+   <p class="ms">Na brasa, com garçom servindo, louça e talheres de inox.</p>
+   <h4>Guarnições</h4>
+   <ul class="ml"><li>Arroz branco</li><li>Arroz biro biro</li><li>Vinagrete fresco</li><li>Farofa caseira com calabresa e bacon</li><li>Maionese especial</li><li>Batatinhas em conserva</li><li>Saladas diversas</li><li>Salada verde</li></ul>
+   <h4>Sobremesa</h4>
+   <ul class="ml"><li>Abacaxi assado com mel e raspas de limão</li></ul>
+  </article>
+  <article class="menu brk">
+   <div class="mh"><span class="tagb">Bar</span><span class="pill mini">11h às 15h</span></div>
+   <h3 class="worn">Cardápio de <em>drinks</em></h3>
+   <div class="dcols">
+    <div>
+     <h4>Caipirinhas</h4>
+     <p class="md">Cachaça, vodka Smirnoff ou saquê Azuma. Frutas: morango, limão, abacaxi, melancia e maracujá (dá pra combinar).</p>
+     <h4>Gins</h4>
+     <ul class="dl">
+      <li><b>Tradicional</b>limão tahiti e tônica com especiarias</li>
+      <li><b>Frutas vermelhas</b>morango, melancia, hibisco e tônica</li>
+      <li><b>Tropical</b>maracujá, limão e tônica</li>
+      <li><b>Gin Mule</b>limão tahiti, xarope e espuma de gengibre</li>
+     </ul>
+     <h4>Drinks</h4>
+     <ul class="dl">
+      <li><b>Moscow Mule</b>vodka, limão, xarope de gengibre, açúcar e espuma de gengibre</li>
+      <li><b>Jorge Amado</b>cachaça com cravo e canela, limão, maracujá e mel</li>
+      <li><b>Especial Sunset</b>vodka, morango, maracujá e açúcar</li>
+      <li><b>Alegria Alegria</b>vodka, melancia, xarope de gengibre e açúcar</li>
+     </ul>
+    </div>
+    <div class="sa">
+     <h4>Sem álcool</h4>
+     <ul class="dl">
+      <li><b>Jorge Amadinho</b>limão, maracujá, açúcar e água com gás</li>
+      <li><b>Especial Sunset</b>morango, maracujá, água com gás, açúcar e gelo</li>
+      <li><b>Alegria Alegria</b>melancia, xarope de gengibre e água com gás</li>
+      <li><b>Caipirinha sem álcool</b>fruta da preferência, açúcar e água com gás</li>
+      <li><b>Moscow Mule sem álcool</b>suco de limão, xarope e espuma de gengibre, água com gás</li>
+     </ul>
+    </div>
+   </div>
+  </article>
  </div>
  <article class="gift brk" id="amigo">
   <div class="gtext">
@@ -343,7 +423,7 @@ h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1;margi
 .meter{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:center;margin-top:30px;padding:22px 26px;background:#0e0e0e}
 .pct{display:flex;align-items:flex-end;gap:4px;height:clamp(64px,8vw,96px)}
 .pct .pc{font:400 clamp(32px,4vw,48px)/1 Anton,sans-serif;color:var(--or);margin-bottom:4px}
-.tw{position:relative;padding-top:80px}
+.trkw{position:relative;padding-top:80px}
 .track{position:relative;height:22px;background:#222;clip-path:polygon(0 10%,100% 0,100% 90%,0 100%)}
 .track i{position:absolute;inset:0 auto 0 0;background:repeating-linear-gradient(-45deg,var(--or) 0 14px,#ff9a33 14px 28px);transition:width .45s ease}
 .rider{position:absolute;bottom:20px;left:0;width:56px;height:76px;background:url(img/p_celular.webp) center bottom/contain no-repeat;transition:left .45s ease,transform .45s ease;filter:drop-shadow(0 4px 6px rgba(0,0,0,.6))}
@@ -366,7 +446,7 @@ h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1;margi
  <div class="levar" id="levarList"></div>
  <div class="meter brk">
   <div class="pct"><span class="seg" id="segPct" style="height:100%;display:flex"></span><span class="pc">%</span></div>
-  <div><div class="tw"><span class="rider" id="rider" style="left:0"></span><div class="track"><i id="fill" style="width:0"></i></div></div><p class="prog" id="prog"></p></div>
+  <div><div class="trkw"><span class="rider" id="rider" style="left:0"></span><div class="track"><i id="fill" style="width:0"></i></div></div><p class="prog" id="prog"></p></div>
  </div>
  <div class="ready" id="ready" aria-live="polite">
   <div><h3 class="worn">Malas prontas!</h3><p>A LIA já fechou a dela também. Agora é só contar os dias até o dia 15.</p></div>
@@ -558,12 +638,12 @@ const photos=[['piscina','Piscina','Área adulta e infantil, cercada de verde'],
 $('grid').innerHTML=photos.map((p,i)=>`<figure class="ph g${i+1}" tabindex="0"><span class="tape"></span><div class="tear"><img src="img/${p[0]}.jpg" alt="${p[1]}" loading="lazy"></div><figcaption><b>${p[1]}</b><small>${p[2]}</small></figcaption></figure>`).join('');
 
 // ---------- combinados ----------
-const rules=[['Nada colado na parede','É proibido fixar decoração ou qualquer item nas paredes.'],['Sem pós e corantes no salão','Nada de pó colorido, glitter ou corantes dentro do salão.'],['Mesas e cadeiras ficam dentro','As 15 mesas, 60 cadeiras e 3 mesas de 3 m são só para a área interna.'],['Piscina com atenção','A parte funda chega a 1,90 m. Crianças sempre acompanhadas.'],['Saída às 18h','O horário do espaço é fixo e não pode ser estendido.']];
+const rules=[['Nada colado na parede','É proibido fixar decoração ou qualquer item nas paredes.'],['Sem pós e corantes no salão','Nada de pó colorido, glitter ou corantes dentro do salão.'],['Mesas e cadeiras ficam dentro','As 15 mesas, 60 cadeiras e 3 mesas de 3 m são só para a área interna.'],['Piscina com atenção','A parte funda chega a 1,90 m. Crianças sempre acompanhadas.'],['Saída às 18h','Às 17h começamos a levantar acampamento. O horário do espaço é fixo e não pode ser estendido.']];
 const X='<svg class="x" viewBox="0 0 30 30" aria-hidden="true"><path d="M5 5 L25 25 M25 5 L5 25" stroke="#ff7a00" stroke-width="5" stroke-linecap="round"/></svg>';
 $('rules').innerHTML=rules.map(r=>`<div class="rule brk">${X}<b>${r[0]}</b><span>${r[1]}</span></div>`).join('');
 
 // ---------- o que levar ----------
-const items=['Roupa de banho','Toalha','Protetor solar','Chinelo','Boné ou chapéu','Repelente','Muda de roupa extra','Tênis pro futebol','Garrafinha de água','Saquinho pra roupa molhada','Óculos de sol','Energia pra curtir','Presente do amigo ladrão'];
+const items=['Roupa de banho','Toalha','Protetor solar','Chinelo','Boné ou chapéu','Repelente','Muda de roupa extra','Tênis pro futebol','Garrafinha de água','Saquinho pra roupa molhada','Óculos de sol','Energia pra curtir','Presente do amigo ladrão','Comida própria, se tiver restrição alimentar'];
 let saved={};try{saved=JSON.parse(localStorage.getItem('confra26-levar')||'{}')}catch(e){}
 let ready0=false;
 function renderList(){
